@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchMoviePoster } from "../utils/poster";
+import { apiUrl } from "../utils/api";
 
 export default function HomePage({ onExplore }) {
   const [collageMovies, setCollageMovies] = useState([]);
@@ -9,7 +10,7 @@ export default function HomePage({ onExplore }) {
 
     async function loadCollage() {
       try {
-        const res = await fetch("/api/movies?limit=15&sortBy=rating");
+        const res = await fetch(apiUrl("/api/movies?limit=15&sortBy=rating"));
         const data = await res.json();
 
         if (!active || !data?.movies?.length) return;

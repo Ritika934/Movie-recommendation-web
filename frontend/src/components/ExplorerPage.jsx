@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import MovieCard from "./MovieCard";
 import Navbar from "./Navbar";
 import { getTranslations } from "../utils/i18n";
+import { apiUrl } from "../utils/api";
 
 const POPULAR_SEARCHES = [
   "Inception",
@@ -64,7 +65,7 @@ export default function ExplorerPage({
   }, [loading]);
 
   useEffect(() => {
-    fetch("/api/meta")
+    fetch(apiUrl("/api/meta"))
       .then((r) => r.json())
       .then((data) => {
         if (data?.genres) {
@@ -86,7 +87,7 @@ export default function ExplorerPage({
           sortBy: "rating",
           ...(selectedGenre !== "All" ? { genre: selectedGenre } : {}),
         });
-        const res = await fetch(`/api/movies?${params.toString()}`);
+        const res = await fetch(apiUrl(`/api/movies?${params.toString()}`));
         const data = await res.json();
         if (active && data?.movies) {
           setDefaultMovies(data.movies);
@@ -117,7 +118,7 @@ export default function ExplorerPage({
         sortBy: "rating",
         ...(selectedGenre !== "All" ? { genre: selectedGenre } : {}),
       });
-      const res = await fetch(`/api/movies?${params.toString()}`);
+      const res = await fetch(apiUrl(`/api/movies?${params.toString()}`));
       const data = await res.json();
       if (data?.movies) {
         setDefaultMovies((prev) => [...prev, ...data.movies]);
@@ -170,7 +171,7 @@ export default function ExplorerPage({
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(
-          `/api/movies?search=${encodeURIComponent(trimmed)}&limit=6`
+          apiUrl(`/api/movies?search=${encodeURIComponent(trimmed)}&limit=6`)
         );
         const data = await res.json();
         if (active && data?.movies) {
@@ -200,7 +201,7 @@ export default function ExplorerPage({
     }));
 
     try {
-      const res = await fetch("/api/query", {
+      const res = await fetch(apiUrl("/api/query"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: trimmed }),

@@ -7,6 +7,7 @@ import {
 import { getTranslations } from "../utils/i18n";
 import Navbar from "./Navbar";
 import MovieCard from "./MovieCard";
+import { apiUrl } from "../utils/api";
 
 /**
  * Extracts a clean, short, complete-sentence summary (never cut mid-sentence).
@@ -171,7 +172,7 @@ export default function MovieDetailsPage({
       if (active && data) setEnrichment(data);
     });
 
-    fetch(`/api/recommendations/${encodeURIComponent(movie.title)}`)
+    fetch(apiUrl(`/api/recommendations/${encodeURIComponent(movie.title)}`))
       .then((res) => res.json())
       .then((data) => {
         if (active) {
