@@ -37,7 +37,7 @@ app.use(
   })
 );
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+
 
 // Ensure local graph is loaded
 localGraphEngine.loadFromFile();
@@ -496,9 +496,8 @@ app.get("/api/meta", (req, res) => {
   });
 });
 
-// Fallback to index.html for SPA
 app.use((req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+  res.status(404).json({ success: false, error: "API route not found" });
 });
 
 const server = app.listen(PORT, () => {
