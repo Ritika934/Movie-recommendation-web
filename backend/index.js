@@ -17,7 +17,7 @@ const PORT = process.env.PORT || 3000;
 const allowedOrigins = new Set(
   (
     process.env.CORS_ORIGINS ||
-    "https://frontend-jade-omega-66.vercel.app,http://localhost:5173"
+    "https://movie-recommendation-web-ten.vercel.app,https://frontend-jade-omega-66.vercel.app,http://localhost:5173,https://frontend-jade-omega-66.vercel.app,http://localhost:5173"
   )
     .split(",")
     .map((origin) => origin.trim())
